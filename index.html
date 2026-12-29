@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Garden of Forking Paths</title>
-<meta name="claude:search" content="An interactive creative writing website: a labyrinth of hand-drawn doors. The visitor opens a door on the landing page, picks one of the doors in the next room, reads the story behind it, and leaves by another door. Every link is a door. Black ink drawings on ivory and pink. Also: hypertext fiction, digital literature.">
+<meta name="claude:search" content="An interactive creative writing website: a labyrinth of hand-drawn doors. The visitor opens a door on the landing page, picks one of the doors in the next room, reads the story behind it, and leaves by another door. A small house drawing in the corner leads back to the start. Black ink drawings on ivory and pink. Also: hypertext fiction, digital literature.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sorts+Mill+Goudy:ital@0;1&display=swap">
 <style>
 /* Ivory, ink and pink come from the original 2016 site. */
@@ -23,7 +23,9 @@ svg{display:block;overflow:visible}
 <body>
 
 <style>
-/* Every link on the site is a door. */
+/* The only links are doors, and the little house that leads back to the start. */
+#start{position:absolute;z-index:2;top:16px;left:max(2.4vw,14px);width:104px;height:84px}
+#start:hover svg,#start:focus-visible svg{transform:rotate(-4deg)}
 .door{position:relative;display:block;width:var(--w);aspect-ratio:560/886;perspective:1100px;flex:none;padding:0;border:0;background:none;color:inherit;cursor:pointer}
 .door svg{position:absolute;inset:0;width:100%;height:100%}
 .leaf{position:absolute;inset:0;transform-origin:100% 50%;transition:transform .35s ease-out}
@@ -35,13 +37,13 @@ svg{display:block;overflow:visible}
 #home .words{flex:0 1 480px;min-width:0}
 #home h1{font-size:clamp(40px,5.4vw,76px)}
 #home p{margin:1em 0 0}
-#entry{flex:none;--w:min(25vw,76vh*.632);--w:min(25vw,76dvh*.632)}
-@media(max-width:640px){#home{flex-direction:column}#home .words{flex:none}#entry{--w:min(41vw,76vh*.632);--w:min(41vw,76dvh*.632)}}
+#entry{flex:none;--w:min(25vw,(100vh - 224px)*.632);--w:min(25vw,(100dvh - 224px)*.632)}
+@media(max-width:640px){#home{flex-direction:column}#home .words{flex:none}#entry{--w:min(41vw,(100vh - 224px)*.632);--w:min(41vw,(100dvh - 224px)*.632)}}
 
-#hall{min-height:100%;display:flex;justify-content:center;align-items:center;gap:clamp(18px,6vw,96px);padding:clamp(28px,8vh,80px) 16px;--w:min(25vw,76vh*.632);--w:min(25vw,76dvh*.632)}
-@media(max-width:640px){#hall{--w:min(41vw,76vh*.632);--w:min(41vw,76dvh*.632)}}
+#hall{min-height:100%;display:flex;justify-content:center;align-items:center;gap:clamp(18px,6vw,96px);padding:112px 16px;--w:min(25vw,(100vh - 224px)*.632);--w:min(25vw,(100dvh - 224px)*.632)}
+@media(max-width:640px){#hall{--w:min(41vw,(100vh - 224px)*.632);--w:min(41vw,(100dvh - 224px)*.632)}}
 
-#room{min-height:100%;background:var(--pink);display:flex;flex-direction:column;align-items:center;padding:clamp(40px,10vh,104px) 20px clamp(40px,9vh,80px);--w:150px}
+#room{min-height:100%;background:var(--pink);display:flex;flex-direction:column;align-items:center;padding:128px 20px clamp(40px,9vh,80px);--w:150px}
 #room article{width:min(100%,34em);margin:auto 0}
 #room h1{font-size:clamp(36px,6vw,60px);margin-bottom:.8em}
 #room p{margin:0 0 1.1em;overflow-wrap:anywhere}
@@ -52,6 +54,8 @@ svg{display:block;overflow:visible}
 #exit{margin-top:48px}
 .sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
 </style>
+
+<a id="start" href="#" aria-label="Back to the start" hidden></a>
 
 <main id="home">
   <div class="words">
@@ -205,7 +209,7 @@ const stories=[
   },
   {
     "id": "pillows",
-    "door": "pillows",
+    "door": "boards",
     "title": "Pillows",
     "text": [
       "I’ve loved many pillows— Down, feather and exotic and domestic. I’ve loved spartan pillows indifferent to their company and memory foams that dream of every curve of my nape. There’s been throws and cushions and pillows that I’ve shared a bed with for years. One is trained to love their pillow. But it is real love, the kind that is complicated and keeps you awake on Sunday nights just to fight. Real love whispers to you in your sleep “This will never work.” And so, like real love, I bought a half dozen pillows. Some I had known for many years and some were new. I got a body pillow so when I was lonely I had something to wrap my legs around. I built a nest out of pillows.",
@@ -229,7 +233,7 @@ const stories=[
   },
   {
     "id": "coming-home",
-    "door": "home",
+    "door": "panels",
     "title": "Coming Home",
     "text": [
       "Officer: What are you doing sir?",
@@ -304,6 +308,46 @@ const stories=[
       "When something is so terrible you can only refer to it in metaphors.",
       "When there are so many words to say but not a single one that will mean all the things you want to say."
     ]
+  },
+  {
+    "id": "history",
+    "door": "diamond",
+    "title": "A history of the universe",
+    "text": [
+      "Hi",
+      "I know it's been a while. You probably don't want to talk to me. I’m sorry I went silent. It seemed nothing I said was what I was thinking by the time I said it. All my words kept being the wrong ones.",
+      "Nobody likes talking to a mute, you said.",
+      "Well that’s the problem with the speaking world: You think you have all the answers. So now that I have you silent, how do I explain this like it's the truth?",
+      "Remember how I wanted to be buried? I said put me into the soil, let my body turn to life and give nutrients to a flower. And so some cell in me will move on and on and on until this place shatters and all turns to dust. And so we’ll stay in the cold as dust until one day, a billion light years from now, we’ll go hurling into a black hole, our dust will go reeling into the darkness of the center of the universe. I like to imagine whatever of us is left over in that dust that we’ll go in hands raised like the tip of a rollercoaster, screaming for the joy of being. And so we’ll become one with the universe. I find it reassuring.",
+      "Well this is getting nowhere. Apologies about the mattress and the dishwasher. I just had to get out of the city. I had such high hopes when I moved here. But look what becomes of that. So let’s let lying dogs lie.",
+      "It starts with a greeting and then it’s a touch and then nouns turn to verbs and then it’s kissing in a phone booth and it’s staying up too late. But you were warm around me. I was soft boiled in your arms. But how will our bodies rot? Will you still cradle my elderly bones? Will you still sleep with your hand on my breast?",
+      "Do you remember the first time we kissed in that phone booth on Canal? I had my scarlet coat with the collar like a flower petal and you kissed me like a bee. It was cold and my fingers went numb. ‘Let this be our little secret’ and you said it like nothing bad could ever happen.",
+      "The sun was already up and you said \"let's do one more\" and in that way the morning could wait a little longer.",
+      "In the sink, your mask peeled away. Your beard shorn like tall grass in the morning. Your face new soil. Who were you in this moment? Does the caterpillar recognize himself if it emerges from its cocoon not the silk-winged Lepidoptera but, instead, its furry, crawling, self again? That night you rubbed your fresh cheeks across my smooth legs. You won’t always taste this good.",
+      "Or maybe it's just a silly story that never went anywhere the whole time but backwards and forwards pretending like it had a point, a destination, but only confused us until we moved on.",
+      "I’m sure you know of THE ONE before you. We did the whole thing-- flat together, shared drawers and a cleaning schedule. When we saw the place with the realtor we both overlooked the mold on the bathroom for the price. And let me fucking tell you. That shit overtook the bathroom tiles, crawling over the mirrors, ceiling and even the window we slept in. We both took it as the other’s fault as it grew, overtaking the bathtub and the hall. The ceiling paint peeled away like a black banana. We left the mold until we split. I probably lost years of my life to damn black spores deep in my lungs. Fuck him.",
+      "It’s like that idea that's perfect in your mind but the moment you start to describe it, it starts to get away from you.",
+      "Like Kate Moss said: never complain; never explain.",
+      "I shouldn’t have even started this. But this year I’m not saying sorry. So I hope it makes sense. This isn’t an end. Nothing ever is. Everything happens over and over again. That’s the infinite lightness— knowing that this history will just repeat itself with or without you. The shoe falls apart; The sausage ends; the body rots; the joke gets old; the sun comes up; we hate each other; we all fall off a rusty ladder into a black hole—is that what you want? The only happy ending was disappearing.",
+      "-A"
+    ]
+  },
+  {
+    "id": "wellness",
+    "door": "pair",
+    "title": "A guide to wellness",
+    "text": [
+      "If at first you feel not-right cut out sugars. They're the ones causing the mood swings, the ups and downs, the 3pm slog. Give that up and your body should settle down. If that doesn’t work, next comes the coffee. All that black mud is keeping you up at night. Those coffee naps are giving you nightmares during the day. That’s the cause of all the tilting and crises at 3pm and 3am.",
+      "If you still can’t settle your body and feel yourself tilted and strained then go for a run. Run not as fast as you can but as far as you can. After long enough you should have drained your body of its contents and sweated out whatever curses were residing there. You’ll never have a better shower and sleep.",
+      "If you still can’t get to sleep I suggest a tall glass of bourbon. Try to get at least a 12 year. Have it on the rocks to take the edge off and sip it slow. It’s my grandmother’s own recipe for calming the nerves.",
+      "If you’re still up pacing at 3am, which I know you are tonight, try smoking a joint. Your roommate probably has a pinch in her bedside drawer. Find a nice window and put on a jazz record. Watch the world go by outside.",
+      "If that doesn’t clear your mind and you’re still confused about the answer to any question and still have no direction in your thoughts then slow down. Try laying face down on your pillow. Wrap your arms around the sides of the mattress. Pretend you’re holding onto the center of the world.",
+      "If you still can’t get out of bed due to the lethargy of repetition day after day then cut back on red meat. The steaks and double-decker cheeseburgers are bad for your heart. You’ll need all the help you can get. Try chicken and rice two meals a day. Mix it up by adding some grilled veggies. Keep your body in check. You’ll need it.",
+      "If you still have the symptoms: crying at random, insomnia, daywalking",
+      "Well, if you’re still stumbling and can’t get your balance, if your vision is still blurry I suggest calling someone.",
+      "If you’re still stuck in the house, in your underwear, staring into an empty refrigerator then you should call someone. Call an old friend, an old lover, your mom. Call them and listen to their voice. Lay on your couch and have a good laugh.",
+      "But if the thought of opening your phone causes too much anxiety, or if you can’t think of a single person, or if no one answers then it’s time to find religion. Find a savior, find something holy. Find someone that you can whisper to at night under your sheets. Find a being in the universe that you can talk to, something omnipresent and always there for you. So if nothing else, at the end you can say you’re saved."
+    ]
   }
 ];
 
@@ -338,6 +382,17 @@ const line=(a,b,c,d,w)=>{const x=rnd(-2.5,2.5),y=rnd(-2.5,2.5);return pen(t=>[a+
 const box=(x,y,w,h,s)=>{const o=()=>rnd(-1,6);return line(x-o(),y,x+w+o(),y,s)+line(x+w,y-o(),x+w,y+h+o(),s)+line(x+w+o(),y+h,x-o(),y+h,s)+line(x,y+h+o(),x,y-o(),s)};
 const curve=(x,y,rx,ry,a=0,b=2*PI,w=4)=>pen(t=>[x+Math.cos(a+(b-a)*t)*rx,y+Math.sin(a+(b-a)*t)*ry],Math.abs(b-a)*(rx+ry)/2,w);
 const blob=(x,y,r)=>{const p=[];for(let i=0;i<9;i++){const a=i*2*PI/9;p.push(`${(x+Math.cos(a)*r*rnd(.85,1.1)).toFixed(1)} ${(y+Math.sin(a)*r*rnd(.85,1.1)).toFixed(1)}`)}return`<path d="M${p.join('L')}Z" fill="${INK}" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>`};
+/* An unsteady hand: lines drift, get thicker and thinner, and are gone over twice in places. */
+const hand=(pts,w)=>{const L=[0];for(let i=1;i<pts.length;i++)L.push(L[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));const len=L.at(-1);
+  const at=d=>{let i=1;while(i<L.length-1&&L[i]<d)i++;const k=(d-L[i-1])/(L[i]-L[i-1]||1),a=pts[i-1],b=pts[i];return[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k]};
+  const wave=()=>{const a=rnd(0,6),b=rnd(0,6),c=rnd(0,6);return d=>Math.sin(d/47+a)*.5+Math.sin(d/19+b)*.3+Math.sin(d/8+c)*.2};
+  const pass=(from,to,off,wt)=>{const X=wave(),Y=wave(),V=wave(),ox=rnd(-off,off),oy=rnd(-off,off);let s='',p=[];const pt=d=>{const[x,y]=at(d);return[x+X(d)*3.4+ox,y+Y(d)*3.4+oy]};
+    for(let d=from;d<to;d+=9){p=[];for(let e=d;e<=Math.min(to,d+9)+.1;e+=3)p.push(pt(Math.min(e,to)));if(p.length>1)s+=stroke(p,wt*(1+V(d)*.42))}return s};
+  let s=pass(rnd(-7,3),len+rnd(-3,8),0,w);
+  for(let d=rnd(0,70);d<len-20;d+=rnd(120,260))s+=pass(d,Math.min(len+4,d+rnd(45,130)),2.6,w*.75);
+  return s};
+const quad=(q,w)=>q.map((p,i)=>hand([p,q[(i+1)%4]],w)).join('');
+const scrawl=(x,y,r)=>{const p=[];for(let i=0;i<=26;i++){const z=i*1.25,k=r*(1-i/60)*rnd(.75,1.1);p.push([x+Math.cos(z)*k,y+Math.sin(z)*k])}return stroke(p,r*.45)};
 const lever=y=>box(22,y-46,22,92,3)+blob(33,y+8,5)+line(33,y+8,68,y+5,4)+line(33,y-26,33,y-14,4);
 const pull=y=>blob(34,y,10);
 const half=y=>curve(8,y,46,78,-PI/2,PI/2,8);
@@ -355,12 +410,28 @@ const art={
   curtain:()=>{let s=box(95,70,380,560,4);for(let i=0;i<5;i++)s+=curve(133+i*76,74,38,50,0,PI,4);for(let i=1;i<10;i++){const x=95+i*38,k=rnd(3,8),q=rnd(0,6);s+=pen(t=>[x+Math.sin(t*5+q)*k,(i%2?124:84)+t*(i%2?500:540)],500,3)}return s+line(70,690,500,690,8)+line(70,730,500,730,3)+lever(470)},
   /* weather */
   rain:()=>{let s=box(110,80,350,330,4)+box(126,96,318,298,3)+line(285,96,285,394,3)+line(126,245,444,245,3);for(let y=40;y<822;y+=60)for(let x=(y/60|0)%2?84:120;x<545;x+=74){const a=x+rnd(-14,14),b=y+rnd(-12,12),l=rnd(24,44);if((a>88&&a<480&&b>45&&b<424)||(a<90&&b>390&&b<560))continue;s+=line(a,b,a-l*.4,b+l,3)}return s+lever(480)},
-  /* a pile of pillows */
-  pillows:()=>{let s='';const pil=(x,y,a,b,k)=>{const c=Math.cos(k),n=Math.sin(k),f=t=>{const q=.4+t*(2*PI+.12),r=1+.13*Math.cos(4*q+PI)+.03*Math.sin(q*3+x),X=Math.cos(q)*a*r,Y=Math.sin(q)*b*r;return[x+X*c-Y*n,y+X*n+Y*c]};let d='';for(let i=0;i<=40;i++)d+=(i?'L':'M')+f(i/43).map(v=>v.toFixed(1)).join(' ');return`<path d="${d}Z" fill="${PAPER}"/>`+pen(f,900,5)};
-    s+=pil(300,690,178,66,.03)+pil(278,575,164,60,-.08)+pil(312,468,150,56,.09)+pil(286,366,136,52,-.05);return s+line(196,676,236,690,3)+line(402,560,366,574,3)+line(222,460,250,470,3)+lever(330)},
-  /* a house, and a way home that keeps missing it */
-  home:()=>line(332,232,338,120,4)+line(338,122,406,66,4)+line(402,66,478,126,4)+line(476,122,470,236,4)+line(328,236,474,230,4)+line(388,232,390,176,3)+line(390,178,420,180,3)+line(420,178,418,232,3)
-    +pen(t=>[150+t*250+Math.sin(t*11)*(120-t*50),800-t*500+Math.cos(t*11)*(78-t*34)],1500,4)+blob(152,872-150+154,9)+pull(470),
+  /* six panels that didn't come out the same size */
+  panels:()=>{let s='';const P=[[92,58,262,64,254,262,98,250],[318,72,474,60,482,240,310,256],[84,318,250,306,262,548,92,560],[306,300,486,312,474,556,318,540],[100,620,258,612,250,812,90,824],[314,604,470,618,480,830,304,816]];
+    P.forEach((p,i)=>{const q=[[p[0],p[1]],[p[2],p[3]],[p[4],p[5]],[p[6],p[7]]],mx=(p[0]+p[4])/2,my=(p[1]+p[5])/2;s+=quad(q,5);const k=[.74,.7,.8,.72,.66,.78][i];s+=quad(q.map(([x,y])=>[mx+(x-mx)*k+rnd(-5,5),my+(y-my)*(k+.08)+rnd(-5,5)]),3.4)});
+    return s+scrawl(40,470,15)+hand([[40,470],[74,462]],7)},
+  /* boards, a round window that doesn't quite close, and a cat flap */
+  boards:()=>{let s='';for(const[x,y,q]of[[112,16,868],[206,408,872],[304,424,640],[398,402,866],[474,20,870]])s+=hand([[x,y],[x+rnd(-9,9),(y+q)/2],[x+rnd(-10,10),q]],4);
+    const o=(a,b,w,e)=>{const p=[];for(let i=0;i<=22;i++){const z=-2+i*(2*PI+e)/22;p.push([296+Math.cos(z)*a*(1+.05*Math.sin(2*z+1))-i*.5,226+Math.sin(z)*b*(1+.04*Math.sin(3*z))+i*.7])}return hand(p,w)};
+    s+=o(134,140,6,.25)+o(108,110,3.6,-.12)+hand([[204,214],[300,226],[398,218]],4)+hand([[292,118],[300,220],[288,334]],4);
+    s+=quad([[226,664],[384,652],[392,812],[218,820]],5.5)+hand([[232,688],[380,680]],3.4)+scrawl(306,752,7);
+    for(const y of[96,770])s+=hand([[549,y],[500,y+5],[440,y-3]],11)+scrawl(474,y+1,8);
+    return s+quad([[26,452],[62,446],[66,540],[24,544]],4)+scrawl(44,480,8)+hand([[44,480],[88,488]],6)},
+  /* a pair of doors, two tall windows, one taller than the other */
+  pair:()=>{const win=(x,y,w,b,l)=>{const p=[[x,b],[x+l,y+70]];for(let i=1;i<8;i++){const z=PI+i*PI/8;p.push([x+w/2+Math.cos(z)*w/2,y+70+Math.sin(z)*78])}p.push([x+w,y+66],[x+w-l,b+8]);return hand(p,5)+hand([[x+w,b+4],[x-4,b]],5)};
+    let s=hand([[286,14],[278,440],[284,872]],7)+win(86,76,132,520,6)+win(346,104,140,506,-7);
+    s+=hand([[88,232],[214,224]],3.6)+hand([[86,372],[218,380]],3.6)+hand([[350,262],[482,268]],3.6)+hand([[344,392],[484,380]],3.6);
+    s+=quad([[82,610],[222,602],[214,800],[90,808]],4.5)+quad([[350,598],[490,612],[482,812],[344,796]],4.5);
+    return s+scrawl(254,566,14)+scrawl(312,560,13)},
+  /* a diamond window, a letterbox and a scuffed plate at the bottom */
+  diamond:()=>{let s=quad([[288,66],[448,262],[276,470],[122,254]],6)+quad([[286,128],[396,262],[280,404],[176,258]],4)+hand([[284,130],[290,262],[280,400]],3.4)+hand([[180,260],[290,254],[392,264]],3.4);
+    s+=quad([[186,536],[396,528],[400,590],[182,596]],5)+hand([[200,560],[382,554]],3.4)+quad([[66,694],[500,682],[492,826],[74,838]],5);
+    for(const[x,y,l]of[[104,812,84],[142,820,112],[196,806,92],[236,818,116],[292,800,88],[330,812,104],[388,800,86],[420,806,98]])s+=hand([[x,y],[x+l*.45,y-l]],3.4);
+    return s+hand([[24,398],[50,394],[54,502],[22,506],[24,398]],4)+scrawl(38,428,7)+hand([[38,470],[84,460]],7)},
   /* room for a word that isn't there */
   bubble:()=>pen(t=>{const q=2.25+t*(2*PI-.42),k=1+.03*Math.sin(q*3)+.025*Math.sin(q*2+1);return[296+Math.cos(q)*182*k,270+Math.sin(q)*138*k]},1000,5)+line(181,376,150,476,5)+line(150,474,252,400,5)+line(196,268,392,262,3)+box(146,650,300,130,4)+lever(560),
   /* the way back into the labyrinth */
@@ -370,7 +441,7 @@ const art={
     let s=box(ox,oy,c*u,r*u,5);for(const q of walls){const[x,y,t]=q.split(',').map((v,i)=>i<2?+v:v);s+=t==='v'?line(ox+(x+1)*u,oy+y*u,ox+(x+1)*u,oy+(y+1)*u,5):line(ox+x*u,oy+(y+1)*u,ox+(x+1)*u,oy+(y+1)*u,5)}
     return s+blob(ox+3.5*u,oy+5.5*u,12)+pull(500)}
 };
-const label={letter:'Door with a letter on it',slits:'Door with narrowed eyes',mirror:'Door with a lopsided mirror',curtain:'Door with a curtain',rain:'Door in the rain',pillows:'Door with a pile of pillows',home:'Door with a small house and a winding path',bubble:'Door with an empty speech bubble',maze:'Leave by the maze door',drawn1:'Enter by the door of branching lines',drawn2:'Front door with a fan window',drawn3:'Door with a smaller door in it'};
+const label={letter:'Door with a letter on it',slits:'Door with narrowed eyes',mirror:'Door with a lopsided mirror',curtain:'Door with a curtain',rain:'Door in the rain',panels:'Door with six wonky panels',pair:'A pair of doors with tall windows',diamond:'Door with a diamond window',boards:'Door made of boards with a round window',bubble:'Door with an empty speech bubble',maze:'Leave by the maze door',drawn1:'Enter by the door of branching lines',drawn2:'Front door with a fan window',drawn3:'Door with a smaller door in it'};
 
 const makeDoor=(name,behind)=>{
   const b=document.createElement('button');b.className='door';b.type='button';b.setAttribute('aria-label',label[name]);
@@ -382,6 +453,11 @@ const makeDoor=(name,behind)=>{
   const fill=k=>`<path d="M${c.map(p=>p.join(' ')).join('L')}Z" fill="${k}"/>`;
   b.innerHTML=svg(fill(behind)+edge)+`<span class="leaf">${svg(fill(PAPER)+(drawn[name]?`<image href="${drawn[name]}" width="${W}" height="${H}" style="clip-path:inset(10px)"/>`:art[name]())+edge)}</span>`;
   return b};
+
+/* The house in the corner, with the winding path that leads to it */
+seed=11;
+$('start').innerHTML=`<svg viewBox="0 0 312 252" width="100%" height="100%" aria-hidden="true">${line(152,176,158,68,7)+line(158,70,224,14,7)+line(220,14,298,72,7)+line(296,68,290,180,7)+line(148,180,294,174,7)+line(206,176,208,120,6)+line(208,122,240,124,6)+line(240,122,238,176,6)
+  +pen(t=>[10+t*150+Math.sin(t*9.5)*(44-t*18),222-t*36+Math.cos(t*9.5-.4)*(34-t*22)],420,7)}</svg>`;
 
 let busy=false;
 const openDoor=(b,colour,to)=>{
@@ -416,6 +492,7 @@ const show=()=>{
   const h=location.hash.slice(1),s=stories.find(x=>x.id===h),v=s?'room':h==='doors'?'hall':'home';
   if(s)room(s);else if(v==='hall')hall();else{$('entry').replaceChildren();placeDoor($('entry'),ENTRY,PAPER,'doors')}
   for(const i of['home','hall','room'])$(i).hidden=i!==v;
+  $('start').hidden=v==='home';
   scrollTo(0,0);if(ran)$(v).querySelector('h1').focus({preventScroll:true});ran=true};
 
 addEventListener('hashchange',show);
