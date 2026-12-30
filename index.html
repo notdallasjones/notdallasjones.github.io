@@ -129,6 +129,7 @@ summary:hover .pm::before,summary:hover .pm::after{background:var(--ink)}
 .job ul{padding-left:1.1em;display:grid;gap:5px}
 .proj{border-top:1px solid var(--hair)}
 .proj>summary{padding:11px 0}
+.proj li a{color:var(--ink);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 .tag{color:var(--soft);font-size:var(--sm);text-align:right}
 .proj ul{max-width:620px;padding-bottom:18px;color:var(--soft)}
 .skills{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.35fr) minmax(0,.95fr) 12px;gap:10px 24px;margin:0;padding:4px 0 26px}
@@ -150,7 +151,7 @@ summary:hover .pm::before,summary:hover .pm::after{background:var(--ink)}
       <div class="job"><div class="row"><h2>Skills</h2></div>
         <dl class="skills">
           <dt>Product</dt><dd>Roadmaps, discovery, user interviews and testing, KPIs, stakeholder management, board reporting</dd>
-          <dt>Data and AI</dt><dd>SQL, GA4, Google Tag Manager, AI agents and automation with Claude</dd>
+          <dt>Data and AI</dt><dd>SQL, GA4, Google Tag Manager, AI agents, evals and automation with Claude</dd>
           <dt>E-commerce</dt><dd>Shopify, Amazon Seller Central in the UK and US, Walmart Marketplace, TikTok Shop</dd>
           <dt>Marketing</dt><dd>Klaviyo email and CRM, Meta Ads, Amazon Ads, TikTok Shop ads, Google Ads</dd>
         </dl>
@@ -200,21 +201,23 @@ const G='Growth',E='Operational Efficiency';
 const JOBS=[
 {id:'bleach',url:'bleachlondon.com',co:'Bleach London',title:'Head of Digital Products',when:'Sep 2020 – Present',len:'6 years',
  roles:[
- ['Head of Digital Products','London and New York','Sep 2020 – Present',['Own the quarterly digital product roadmap and present performance and growth to the board.','Lead e-commerce growth across web, marketplaces and paid channels in the UK and US, growing DTC revenue 65% year on year.','Manage a team of four plus contractors across web design, development, analytics and CRM.','Led engineers, UX designers and e-commerce coordinators, set team KPIs and drove the feature roadmap.']]],
+ ['Head of Digital Products','London and New York','Sep 2020 – Present',['Own the quarterly digital product roadmap and present performance and growth to the board.','Lead e-commerce growth across web, marketplaces and paid channels in the UK and US, growing DTC revenue 65% year on year.','Manage a team of four plus contractors across web design, development, analytics and CRM, using AI agents to work at the pace of a much larger team.','Led engineers, UX designers and e-commerce coordinators, set team KPIs and drove the feature roadmap.']]],
  p:[
  {t:'US market launch',k:[G],n:'US DTC revenue up over 200%',b:['Led the launch end to end, growing US DTC revenue over 200% year on year, across our own US store, Amazon, Walmart and TikTok Shop.','Set the performance marketing and campaign strategy for the new market.','Run the UK and US Amazon stores, both fulfilled by Amazon and shipped by us.']},
- {t:'E-commerce platform and digital salon',k:[G],n:'Conversion rate up 30%',b:['Launched the first version of Bleach London’s e-commerce platform.','Built a digital salon with an algorithmic hair quiz and video consultations.','Used analytics and customer insight to improve navigation and product pages, lifting conversion 30% year on year.']},
+ {t:'E-commerce platform and digital salon',k:[G],n:'Conversion rate up 30%',b:['Launched the first version of Bleach London’s e-commerce platform.','Built a digital salon with an algorithmic hair quiz and video consultations, so customers find the right product for their hair type, dye history and the color they want.','Built trust with customer reviews and photo proof, and first-timers’ confidence with short videos filmed for a home bathroom.','Used analytics and customer insight to improve navigation and product pages, lifting conversion 30% year on year.']},
  {t:'Email and retention',k:[G],n:'Email revenue up 45%',b:['Overhauled the Klaviyo welcome flow and retention campaigns, growing email revenue 45% in three months.','Lead email across product launches, promotions, newsletters and winback.']},
  {t:'Subscriptions',k:[G],n:'Customer lifetime value up about 25%',b:['Launched the subscription program.','Improved ad content and targeting to bring the cost of a first purchase to a sustainable level.']},
- {t:'AI agents and automation',k:[E],n:'More output with no added headcount',b:['Build AI agents and automations with Claude for reporting, data and routine operations.','Help a small team work at the pace of a much larger one.']},
+ {t:'Product strategy by market',k:[G],n:'8 markets, 70 products, one plan',b:['Used AI to combine sales, demographic, advertising and retail market data, and mapped our products against competitors’.','Sized the potential of each product range in each market.','Changed which ranges lead and how the brand is positioned, market by market.']},
+ {t:'AI troubleshooting agent',k:[E],n:'Faster fixes, less developer time',b:['Built an agent, with safeguards, that connects our store, payments, fulfillment, ERP, Jira and codebase.','Customer support reports a problem, and the agent diagnoses it and usually finds a workaround.','When the cause is in the code, it writes a fix and sends it to a developer to review.']},
+ {t:'AI sales dashboard',k:[E],n:'20 weekly reports in one view',b:['Built a pipeline that cleans and joins weekly sales data from 20 channels across 8 countries.','Gave management a view of sales by channel, country and product.','Set up a second agent that audits the numbers, then turned the errors it caught into permanent rules.']},
  {t:'Technology costs',k:[E],n:'Cut 50% in one year',b:['Hold the budget for technology and tools.','Simplified cloud computing and consolidated software licenses.']}]},
 {id:'wise',url:'wise.com',co:'Wise',title:'Product Manager',when:'Mar 2016 – Aug 2020',len:'4 years',
- roles:[['Product Manager','London','Mar 2016 – Aug 2020',['Led the support product team as it grew from 3 to 30 people across product, engineering and partner teams.','Managed up to six direct reports, including two managers.','Worked with department leaders on operations strategy as customer support grew from 400 to 1,000 agents.']]],
+ roles:[['Product Manager','London','Mar 2016 – Aug 2020',['Led the support product team as it grew from 3 to 30 people across product, engineering and partner teams.','Managed up to six direct reports, including two managers, and worked with embedded engineers, design, copy, research and analytics.','Worked with department leaders on operations strategy as customer support grew from 400 to 1,000 agents.']]],
  p:[
+ {t:'Pricing and fee comparison',k:[G,E],n:'Pricing contacts down 12%',b:['Set out to show customers that Wise was the cheapest option, when banks hide their fees in the exchange rate.','Tested several fee breakdowns with customers and learned that explaining our own fees wasn’t enough. They needed to see what their bank was making.','Turned an internal tool that collected bank rates into a public comparison, next to a detailed fee breakdown.','Fewer customers dropped off over price, the top reason for contacting support before a transfer fell 12%, and the page became a major source of search traffic. <a href="https://wise.com/us/pricing/" target="_blank" rel="noopener">See the pricing page</a>']},
  {t:'Self-service support',k:[E],n:'Cost per contact down 50%',b:['Improved self-service tools so customers could solve more problems themselves, halving cost per contact in the first year.','Added contextual FAQs and automated replies, cutting the contact rate for new users 20% over three quarters.']},
  {t:'Faster replies',k:[E],n:'First reply from 18 hours to under 3',b:['Added chat for customers with an active transfer.','Improved self-help so fewer people needed to wait for an answer.']},
- {t:'Customer feedback loop',k:[E],n:'Product improvements across teams',b:['Built a feedback loop that put numbers on customer problems.','Used it to drive product improvements across other teams.']},
- {t:'Pricing comparison tools',k:[G],n:'Supported user growth',b:['Built pricing tools that outlined what Wise charged.','Let customers compare that price with competitors.']}]},
+ {t:'Customer feedback loop',k:[E],n:'Product improvements across teams',b:['Built a feedback loop that put numbers on customer problems.','Used it to drive product improvements across other teams.']}]},
 {id:'handy',url:'handy.com',co:'Handy',title:'Product Manager',when:'Dec 2014 – Jan 2016',len:'1 year',
  roles:[['Product Manager','New York','Dec 2014 – Jan 2016',['Led the customer web product team from roadmap through design and engineering.','Owned metrics for all customer-facing desktop features.']]],
  p:[
