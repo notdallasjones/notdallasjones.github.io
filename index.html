@@ -33,12 +33,12 @@ svg{display:block;overflow:visible}
 .door.open .leaf{transform:rotateY(100deg);transition:transform .65s cubic-bezier(.5,0,.3,1)}
 #flood{position:fixed;inset:0;z-index:9;pointer-events:none}
 
-#home{min-height:100%;background:var(--pink);display:flex;align-items:center;justify-content:center;gap:clamp(64px,13vw,200px);padding:clamp(28px,7vh,72px) max(5vw,20px)}
-#home .words{flex:0 1 480px;min-width:0}
-#home h1{font-size:clamp(40px,5.4vw,76px)}
-#home p{margin:1em 0 0}
-#entry{flex:none;--w:min(25vw,(100vh - 224px)*.632);--w:min(25vw,(100dvh - 224px)*.632)}
-@media(max-width:640px){#home{flex-direction:column}#home .words{flex:none}#entry{--w:min(41vw,(100vh - 224px)*.632);--w:min(41vw,(100dvh - 224px)*.632)}}
+#home{min-height:100%;background:var(--pink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(32px,6vh,56px);padding:clamp(28px,6vh,64px) max(5vw,20px);text-align:center}
+#home h1{font-size:clamp(40px,5.4vw,72px)}
+#home p{max-width:33em;margin:.9em auto 0;text-wrap:pretty}
+/* as big as the other doors, unless that would push it off the screen */
+#entry{flex:none;--w:max(150px,min(25vw,(100vh - 400px)*.632));--w:max(150px,min(25vw,(100dvh - 400px)*.632))}
+@media(max-width:640px){#entry{--w:max(150px,min(41vw,(100vh - 460px)*.632));--w:max(150px,min(41vw,(100dvh - 460px)*.632))}}
 
 #hall{min-height:100%;display:flex;justify-content:center;align-items:center;gap:clamp(18px,6vw,96px);padding:112px 16px;--w:min(25vw,(100vh - 224px)*.632);--w:min(25vw,(100dvh - 224px)*.632)}
 @media(max-width:640px){#hall{--w:min(41vw,(100vh - 224px)*.632);--w:min(41vw,(100dvh - 224px)*.632)}}
