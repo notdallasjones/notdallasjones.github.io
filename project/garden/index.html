@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Garden of Forking Paths</title>
-<meta name="claude:search" content="An interactive creative writing website: a labyrinth of hand-drawn doors. The visitor opens a door on the landing page, picks one of the doors in the next room, reads the story behind it, and leaves by another door. A small house drawing in the corner leads back to the start. Black ink drawings on ivory and pink. Also: hypertext fiction, digital literature.">
+<meta name="claude:search" content="An interactive creative writing website: a labyrinth of hand-drawn doors. The visitor opens a door on the landing page, picks one of the doors in the next room, reads the story behind it, and leaves by another door. A small house drawing in the corner leads back to the start. Black ink doors on ivory and pink, each opening onto a small moving crayon doodle. Also: hypertext fiction, digital literature.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sorts+Mill+Goudy:ital@0;1&display=swap">
 <style>
 /* Ivory, ink and pink come from the original 2016 site. */
@@ -26,11 +26,13 @@ svg{display:block;overflow:visible}
 /* The only links are doors, and the little house that leads back to the start. */
 #start{position:absolute;z-index:2;top:16px;left:max(2.4vw,14px);width:104px;height:84px}
 #start:hover svg,#start:focus-visible svg{transform:rotate(-4deg)}
-.door{position:relative;display:block;width:var(--w);aspect-ratio:560/886;perspective:1100px;flex:none;padding:0;border:0;background:none;color:inherit;cursor:pointer}
+.door{position:relative;display:block;width:var(--w);aspect-ratio:560/886;perspective:1900px;flex:none;padding:0;border:0;background:none;color:inherit;cursor:pointer}
 .door svg{position:absolute;inset:0;width:100%;height:100%}
 .leaf{position:absolute;inset:0;transform-origin:100% 50%;transition:transform .35s ease-out}
-.door:hover .leaf,.door:focus-visible .leaf{transform:rotateY(24deg)}
-.door.open .leaf{transform:rotateY(100deg);transition:transform .65s cubic-bezier(.5,0,.3,1)}
+.door:hover .leaf,.door:focus-visible .leaf{transform:rotateY(64deg)}
+.door .behind{position:absolute;inset:1.1% 1.6%;overflow:hidden;background:var(--paper)}
+.behind canvas{display:block;width:100%;height:100%}
+.door.open .leaf{transform:rotateY(100deg);transition:transform .32s ease-out}
 #flood{position:fixed;inset:0;z-index:9;pointer-events:none}
 
 #home{min-height:100%;background:var(--pink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(32px,6vh,56px);padding:clamp(28px,6vh,64px) max(5vw,20px);text-align:center}
@@ -449,6 +451,84 @@ const art={
     let s=box(ox,oy,c*u,r*u,5);for(const q of walls){const[x,y,t]=q.split(',').map((v,i)=>i<2?+v:v);s+=t==='v'?line(ox+(x+1)*u,oy+y*u,ox+(x+1)*u,oy+(y+1)*u,5):line(ox+x*u,oy+(y+1)*u,ox+(x+1)*u,oy+(y+1)*u,5)}
     return s+blob(ox+3.5*u,oy+5.5*u,12)+pull(500)}
 };
+/* ---------- WHAT IS ON THE OTHER SIDE ----------
+   Every door has its own little crayon drawing that moves. Each is drawn on a page 100 wide and 158 tall.
+   t is the time in seconds. Everything is redrawn a few times a second with a new wobble, like a flip book. */
+const beyond=(()=>{
+  const c=document.createElement('canvas'),x=c.getContext('2d');let boil=0,id=0;
+  const dark='#2a2530',sin=Math.sin,cos=Math.cos;
+  const start=()=>{seed=++id*7919+boil*104729};
+  const trace=(p,close,round)=>{x.beginPath();if(round){const m=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2],n=p.length;if(close){const s=m(p[n-1],p[0]);x.moveTo(...s);p.forEach((q,i)=>x.quadraticCurveTo(...q,...m(q,p[(i+1)%n])))}else{x.moveTo(...p[0]);for(let i=1;i<n-1;i++)x.quadraticCurveTo(...p[i],...m(p[i],p[i+1]));x.lineTo(...p[n-1])}}else{p.forEach((q,i)=>i?x.lineTo(...q):x.moveTo(...q));if(close)x.closePath()}};
+  const shake=(p,k)=>p.map(q=>[q[0]+rnd(-k,k),q[1]+rnd(-k,k)]);
+  /* one crayon line, gone over twice */
+  const line2=(p,col,w=1.6,round=true,close=false)=>{start();x.strokeStyle=col;x.lineCap=x.lineJoin='round';for(let i=0;i<2;i++){x.globalAlpha=i?.55:.9;x.lineWidth=w*rnd(.75,1.15);trace(shake(p,.55),close,round);x.stroke()}x.globalAlpha=1};
+  /* colouring in: a scribble back and forth that doesn't quite reach the edges */
+  const scribble=(p,col,{a=-.7,g=2.3,w=2.1,round=true,tint=.35}={})=>{start();x.save();trace(shake(p,.5),true,round);x.fillStyle=col;x.globalAlpha=tint;x.fill();x.clip();
+    let X=p.map(q=>q[0]),Y=p.map(q=>q[1]),x0=Math.min(...X),x1=Math.max(...X),y0=Math.min(...Y),y1=Math.max(...Y),R=Math.hypot(x1-x0,y1-y0)/2+1;x.translate((x0+x1)/2,(y0+y1)/2);x.rotate(a+rnd(-.05,.05));x.beginPath();x.moveTo(-R,-R);let k=0;for(let y=-R;y<R;y+=g*rnd(.7,1.25))x.lineTo((k++%2?-R:R)+rnd(-2,2),y+rnd(-.6,.6));
+    x.strokeStyle=col;x.lineWidth=w;x.lineJoin='round';x.globalAlpha=.8;x.stroke();x.restore();x.globalAlpha=1};
+  const box2=(a,b,w,h)=>[[a,b],[a+w,b],[a+w,b+h],[a,b+h]];
+  const oval=(a,b,rx,ry=rx,n=11,rot=0)=>Array.from({length:n},(_,i)=>{const z=i*2*PI/n+rot,k=1.06;return[a+cos(z)*rx*k,b+sin(z)*ry*k]});
+  const thing=(p,col,o={})=>{scribble(p,col,o);line2(p,o.edge||dark,o.lw||1.1,o.round!==false,true)};
+  const page=(col,o={})=>scribble(box2(-6,-6,112,170),col,{round:false,g:3.2,w:3.3,...o});
+  const loop=(v,a,b)=>a+(((v-a)%(b-a))+(b-a))%(b-a);
+  const pick=['#e8432e','#f39a1e','#f7c325','#46a24a','#2f7fd1','#8a4fb5','#ef6fa5'];
+
+  /* a line that draws itself, waits, then rubs itself out from the start. u goes 0 to 1 */
+  const grow=(p,u,col,w=2.6,round=true)=>{const n=p.length,a=u<.62?0:Math.floor((u-.62)/.38*n),b=u<.5?Math.ceil(u/.5*n):n;if(b-a>1)line2(p.slice(a,b),col,w,round)};
+  const many=(n,f)=>Array.from({length:n},(_,i)=>f(i));
+  const pale=(col,a)=>page(col,{a,tint:.5});
+
+  /* Doodles. They have nothing to do with the stories: each door just keeps the same one. */
+  const worlds={
+  /* one big spiral, winding and unwinding */
+  drawn1(t){pale('#fbe3a6',.6);const p=many(150,i=>{const z=i*.2+t*.5,R=1.5+i*.27;return[47+cos(z)*R,78+sin(z)*R*1.45]});const n=Math.floor(150*(.62+.38*sin(t*.8)));for(let k=0;k<n-1;k+=15)line2(p.slice(k,Math.min(n,k+16)),pick[(k/15)%7],2.8)},
+  /* a scribble that gets more and more tangled */
+  drawn2(t){pale('#cfe6f7',-.5);for(let k=0;k<4;k++){const T=t*.16+k*.25,o=Math.floor(T),u=T-o,q=(o+k*2)%7;grow(many(90,i=>{const z=i*.36+k*2+o;return[47+cos(z*1.13+k)*(14+22*Math.abs(sin(z*.31+o))),78+sin(z)*(22+34*Math.abs(cos(z*.23+k)))]}),u,pick[(q*2+k)%7],2.3)}},
+  /* zigzags sliding past each other */
+  drawn3(t){pale('#f9d3df',.2);for(let k=0;k<8;k++){const d=loop(t*(k%2?9:-9)+k*5,0,20),a=5+k%3*1.8;line2(many(9,i=>[i*20-30+d,14+k*19]).flatMap(([X,Y])=>[[X,Y+a],[X+10,Y-a]]),pick[k%7],2.8,false)}},
+  /* join the dots */
+  slits(t){pale('#dcd2f0',-.7);const D=[[20,30],[74,22],[52,52],[84,76],[40,78],[14,104],[60,108],[30,138],[80,136]],n=D.length,T=t*1.5,o=Math.floor(T/(n+3)),s=T-o*(n+3);D.forEach(([a,b],i)=>scribble(oval(a,b,3.2,3.2,8),i<=s?pick[(i+o)%7]:'#8d86a3',{tint:1,g:1.4,w:1.6}));for(let i=0;i<Math.min(n-1,s);i++){const f=Math.min(1,s-i),[a,b]=D[i],[c1,d]=D[i+1];line2([[a,b],[(a+c1)/2*f+a*(1-f)+(i%2?2:-2)*f,(b+d)/2*f+b*(1-f)],[a+(c1-a)*f,b+(d-b)*f]],pick[(o+4)%7],2.4)}},
+  /* wonky rings, like something dropped in a pond */
+  mirror(t){pale('#c9ecdf',.4);const T=t*.7,n=Math.floor(T),f=T-n;for(let i=0;i<8;i++){const R=(i+f)*11.5,k=((n-i)%7+7)%7;id=50+((n-i)%40+40)%40;if(R>1.5)line2(many(15,j=>{const z=j*2*PI/15,w=1+.07*sin(z*3+k)+.05*cos(z*2+k*2);return[47+cos(z)*R*w,78+sin(z)*R*w*1.1]}),pick[k],2.7,true,true)}},
+  /* wavy stripes coming down */
+  curtain(t){pale('#fbd9bb',0);for(let k=0;k<7;k++){const T=t*.2+k*.13,u=T-Math.floor(T);grow(many(34,i=>[9+k*13.7+sin(i*.55+t*1.6+k)*3.4,4+i*4.55]),u,pick[(k*3)%7],3)}},
+  /* a ball hopping down the stairs */
+  rain(t){pale('#d5e3b5',.9);const S=many(6,i=>[2+i*16.5,44+i*18]);line2(S.flatMap(([a,b])=>[[a,b],[a+16.5,b]]).concat([[101,152]]),'#2f7fd1',2.8,false);const T=t*1.25,at=s=>{s=(s%6.6+6.6)%6.6;const i=Math.min(5,Math.floor(s)),f=s-i,a=S[i];return[a[0]+8+f*16.5,a[1]-5+f*18-sin(Math.min(1,f)*PI)*19+(f>1?(f-1)*40:0)]},s=T%6.6;for(let k=1;k<11;k++)if(s-k*.17>0){const p=at(s-k*.17);line2([[p[0]-.7,p[1]],[p[0]+.7,p[1]]],'#f39a1e',2.1)}const[a,b]=at(s);scribble(oval(a,b,5),'#e8432e',{tint:.9,g:1.7});line2(oval(a,b,5),'#e8432e',1.6,true,true)},
+  /* noughts and crosses, playing itself */
+  letter(t){pale('#f7e08f',-.3);const G=[[0,4,8,2,6,3,5,7,1],[4,0,2,6,3,5,1,7,8],[4,2,8,0,1,7,6,3,5]],C=[9,9,9],T=t*1.35,o=Math.floor(T/11.5),s=T-o*11.5,q=G[o%3];
+    [[[35,34],[34,122]],[[63,33],[65,124]],[[8,62],[92,60]],[[7,93],[93,95]]].forEach(l=>line2([l[0],[(l[0][0]+l[1][0])/2+1.5,(l[0][1]+l[1][1])/2-1],l[1]],'#46a24a',3));
+    for(let i=0;i<Math.min(9,s);i++){const u=Math.min(1,(s-i)*1.6),a=20.5+q[i]%3*29,b=47+Math.floor(q[i]/3)*31;if(i%2){const p=many(13,j=>{const z=-1.4+j*.54;return[a+cos(z)*8.6,b+sin(z)*9.6]});line2(p.slice(0,Math.max(2,Math.ceil(u*13))),'#2f7fd1',3)}else{const e=Math.min(1,u*2),f=Math.max(0,u*2-1);line2([[a-8,b-9],[a-8+16*e,b-9+18*e]],'#e8432e',3);if(f)line2([[a+8,b-8],[a+8-16*f,b-8+17*f]],'#e8432e',3)}}},
+  /* squares being coloured in, one at a time */
+  boards(t){pale('#e3e0d3',.5);const T=t*2.1,N=24;for(let i=0;i<N;i++){const j=(i*7)%N,a=5+j%4*23,b=6+Math.floor(j/4)*25,o=Math.floor((T-i)/(N+6)),s=(T-i)-o*(N+6);line2(box2(a,b,20,21),'#8a8577',1.3,false,true);if(o>=0||s>=0){const f=Math.min(1,s*.9),k=((i*3+o)%7+7)%7;if(f>.08)scribble([[a+1.5,b+1.5],[a+18.5,b+1.5],[a+18.5,b+1.5+18*f],[a+1.5,b+1.5+18*f]],pick[k],{round:false,a:.75,tint:.3,g:2.6,w:2.2})}}},
+  /* a long worm with nowhere to be */
+  panels(t){pale('#bfe0ee',-.9);const P=s=>[47+sin(s)*33+sin(s*2.7)*5,79+sin(s*.73+1)*56+cos(s*3.1)*4],n=30;for(let k=n;k>0;k--){const p=P(t*.75-k*.075),q=P(t*.75-(k-1)*.075);line2([p,q],pick[Math.floor(k/4)%7],5.6,false)}const[a,b]=P(t*.75);scribble(oval(a,b,5.4),'#ef6fa5',{tint:1});line2(oval(a,b,5.4),'#e8432e',1.4,true,true);for(const m of[-1.8,1.8])scribble(oval(a+m,b-1,.9,1.1,6),dark,{tint:1,g:1})},
+  /* swirls */
+  bubble(t){page('#fff3c9',{tint:.5});[[8,16,0],[14,37,4],[6,58,3],[18,79,5],[9,100,1],[15,121,6],[7,142,4]].forEach(([a,b,k],i)=>{const u=loop(t*.42-i*.2,0,1.9),e=Math.min(1,u),L=52+(i*23)%30;if(u>1.72)return;const p=[];for(let s=0;s<=e*L;s+=1.6){const q=s*(.95+(i%3)*.12);p.push([a+s+sin(q)*2.4,b+cos(q)*4.6*(.65+.35*sin(s*.31+i*2))+sin(s*.13)*1.5])}if(p.length>2)line2(p,pick[k],2.1);if(i%3===1&&u>1.1)line2([[a-2,b+2],[a+L*.5,b-1],[a+L*Math.min(1,(u-1.1)*4)+2,b+2]],dark,2)})},
+  /* bursts, one stroke at a time */
+  diamond(t){pale('#f5cfc4',.1);[[27,26,17],[72,44,14],[34,76,20],[76,98,17],[26,126,16],[70,138,12]].forEach(([a,b,R],i)=>{const T=t*.27+i*.21,o=Math.floor(T),u=T-o,n=9;for(let j=0;j<n;j++){const f=Math.max(0,Math.min(1,u*n*1.5-j)),g=Math.max(0,Math.min(1,(u-.78)*n*.9-j*.4)),z=j*2*PI/n+i,r=R*(j%2?.8:1);if(f>g)line2([[a+cos(z)*(2.5+r*g),b+sin(z)*(2.5+r*g)],[a+cos(z)*(2.5+r*f),b+sin(z)*(2.5+r*f)]],pick[(i*3+o+j%2*2)%7],2.8,false)}})},
+  /* rainbows, built up and rubbed out */
+  pair(t){pale('#d8dcf3',-.2);for(let h2=0;h2<3;h2++)for(let k=0;k<5;k++){const T=t*.17+h2*.33-k*.035+1,u=T-Math.floor(T),R=38-k*6,a=[44,58,42][h2],b=52+h2*49;grow(many(17,i=>{const z=PI+i*PI/16;return[a+cos(z)*R,b+sin(z)*R*1.05]}),u,pick[k],3.3)}},
+  /* finding the way through */
+  maze:(()=>{let walls,walk;const c=5,q=8,u=17,ox=7.5,oy=11;const build=()=>{seed=4242;const see=new Set(['0,0']),st=[[0,0]],key=(a,b)=>a+','+b;walls=new Set();walk=[[0,0]];for(let i=0;i<c;i++)for(let j=0;j<q;j++){if(i<c-1)walls.add(i+','+j+',v');if(j<q-1)walls.add(i+','+j+',h')}
+      while(st.length){const[a,b]=st.at(-1),n=[[1,0],[-1,0],[0,1],[0,-1]].map(([m,k])=>[a+m,b+k]).filter(([m,k])=>m>=0&&k>=0&&m<c&&k<q&&!see.has(key(m,k)));if(!n.length){st.pop();if(st.length)walk.push(st.at(-1));continue}const[m,k]=n[int(0,n.length-1)];walls.delete(m!==a?Math.min(m,a)+','+b+',v':a+','+Math.min(k,b)+',h');see.add(key(m,k));st.push([m,k]);walk.push([m,k])}};
+    return t=>{if(!walls)build();page('#bfe3c4',{a:.9,tint:.5});const T=t*3.2,n=walk.length,at=s=>{s=(s%n+n)%n;const i=Math.floor(s),f=s-i,a=walk[i],b=walk[(i+1)%n];return[ox+(a[0]+(b[0]-a[0])*f+.5)*u,oy+(a[1]+(b[1]-a[1])*f+.5)*u]};
+      const p=[];for(let k=26;k>=0;k--)p.push(at(Math.max(0,T%n-k*.42)));for(let k=0;k<p.length-1;k++)line2([p[k],p[k+1]],pick[Math.floor(k/4)%7],3,false);
+      let i=0;for(const w of walls){const[a,b,d]=w.split(',');line2(d==='v'?[[ox+(+a+1)*u,oy+b*u],[ox+(+a+1)*u,oy+(+b+1)*u]]:[[ox+a*u,oy+(+b+1)*u],[ox+(+a+1)*u,oy+(+b+1)*u]],i++%2?'#2f5fae':'#2c4f95',2.4,false)}line2(box2(ox,oy,c*u,q*u),'#2c4f95',2.8,false,true);
+      const[a,b]=at(T);thing(oval(a,b,4.6),'#e8432e',{tint:1});scribble(oval(a-1.5,b-1,.8,1,6),dark,{tint:1,g:1});scribble(oval(a+1.5,b-1,.8,1,6),dark,{tint:1,g:1})}})()
+  };
+
+  /* the tooth of the paper: tiny gaps the crayon skips over */
+  const tooth=(()=>{const g=document.createElement('canvas');g.width=g.height=220;const k=g.getContext('2d'),d=k.createImageData(220,220);seed=99;const v=Array.from({length:220*220},rand);for(let i=0;i<v.length;i++){const X=i%220,Y=i/220|0,m=(v[i]+v[Y*220+(X+1)%220]+v[((Y+1)%220)*220+X]+v[((Y+1)%220)*220+(X+1)%220])/4;d.data[i*4+3]=m>.74?190:m>.67?110:m>.6?50:0}k.putImageData(d,0,0);return x.createPattern(g,'repeat')})();
+  let host=null,timer=0,name='',began=0,tick=0;
+  const draw=t=>{boil=tick%3;id=0;x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='source-over';x.clearRect(0,0,c.width,c.height);x.setTransform(c.width/100,0,0,c.height/158,0,0);worlds[name](t);
+    const g=Math.max(1,c.width/380);x.setTransform(g,0,0,g,0,0);x.globalCompositeOperation='destination-out';x.fillStyle=tooth;x.fillRect(0,0,c.width/g,c.height/g)};
+  const stop=()=>{clearInterval(timer);timer=0;host=null};let bye;
+  return{worlds,
+    open(b,n){clearTimeout(bye);if(host===b&&timer)return;stop();host=b;name=n;const s=b.querySelector('.behind'),q=Math.min(devicePixelRatio||1,2);c.width=Math.round(s.offsetWidth*q);c.height=Math.round(s.offsetHeight*q);s.replaceChildren(c);
+      began=performance.now();tick=0;const go=()=>{draw(3+(performance.now()-began)/1000);tick++};go();if(!still.matches)timer=setInterval(go,110)},
+    close(b){if(host===b){clearTimeout(bye);bye=setTimeout(()=>{if(host===b)stop()},700)}}
+  }})();
+
 const label={letter:'Door with a letter on it',slits:'Door with narrowed eyes',mirror:'Door with a lopsided mirror',curtain:'Door with a curtain',rain:'Door in the rain',panels:'Door with six wonky panels',pair:'A pair of doors with tall windows',diamond:'Door with a diamond window',boards:'Door made of boards with a round window',bubble:'Door with an empty speech bubble',maze:'Leave by the maze door',drawn1:'Enter by the door of branching lines',drawn2:'Front door with a fan window',drawn3:'Door with a smaller door in it'};
 
 const makeDoor=(name,behind)=>{
@@ -459,7 +539,10 @@ const makeDoor=(name,behind)=>{
   c.forEach((p,i)=>{const q=c[(i+1)%4],l=Math.hypot(q[0]-p[0],q[1]-p[1]),bow=rnd(-3.5,3.5),u=[(q[1]-p[1])/l,(p[0]-q[0])/l];
     const g=t=>{const z=Math.sin(t*PI)*bow+Math.sin(t*9+i)*1.2,k=t*1.012-.006;return[p[0]+(q[0]-p[0])*k+u[0]*z,p[1]+(q[1]-p[1])*k+u[1]*z]};edge+=pen(g,l,9)+pen(g,l,5)});
   const fill=k=>`<path d="M${c.map(p=>p.join(' ')).join('L')}Z" fill="${k}"/>`;
-  b.innerHTML=svg(fill(behind)+edge)+`<span class="leaf">${svg(fill(PAPER)+(drawn[name]?`<image href="${drawn[name]}" width="${W}" height="${H}" style="clip-path:inset(10px)"/>`:art[name]())+edge)}</span>`;
+  b.innerHTML=svg(fill(behind))+'<span class="behind"></span>'+svg(edge)+`<span class="leaf">${svg(fill(PAPER)+(drawn[name]?`<image href="${drawn[name]}" width="${W}" height="${H}" style="clip-path:inset(10px)"/>`:art[name]())+edge)}</span>`;
+  const on=()=>beyond.open(b,name),off=()=>{if(!b.classList.contains('open'))beyond.close(b)};
+  b.onpointerenter=on;b.onpointerleave=off;b.onfocus=()=>b.matches(':focus-visible')&&on();b.onblur=off;
+  b.light=on;
   return b};
 
 /* The house in the corner, with the winding path that leads to it */
@@ -471,12 +554,13 @@ let busy=false;
 const openDoor=(b,colour,to)=>{
   if(busy)return;
   if(still.matches){location.hash=to;return}
-  busy=true;b.classList.add('open');
+  busy=true;b.classList.add('open');b.light();
+  /* the door swings open, then a quick plain fade to the next page */
   setTimeout(()=>{
-    const r=b.getBoundingClientRect(),f=document.createElement('div');f.id='flood';f.style.background=colour;document.body.append(f);
-    const a=f.animate([{clipPath:`inset(${Math.max(0,r.top)}px ${Math.max(0,innerWidth-r.right)}px ${Math.max(0,innerHeight-r.bottom)}px ${Math.max(0,r.left)}px)`},{clipPath:'inset(0px)'}],{duration:420,easing:'cubic-bezier(.6,0,.2,1)',fill:'forwards'});
-    a.onfinish=()=>{location.hash=to;setTimeout(()=>{f.remove();busy=false},60)}
-  },480)};
+    const f=document.createElement('div');f.id='flood';f.style.background=colour;document.body.append(f);
+    f.animate([{opacity:0},{opacity:1}],{duration:110,fill:'forwards'}).onfinish=()=>{location.hash=to;beyond.close(b);busy=false;
+      f.animate([{opacity:1},{opacity:0}],{duration:110,fill:'forwards'}).onfinish=()=>f.remove()}
+  },300)};
 const placeDoor=(where,name,colour,to)=>{const b=makeDoor(name,colour);b.onclick=()=>openDoor(b,colour,to);where.append(b)};
 
 /* Which doors are in the room changes; what is behind each door never does.
