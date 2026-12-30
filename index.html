@@ -62,7 +62,7 @@ main>section:focus{outline:0}
   </nav>
   <div class="reach">
     <a href="mailto:williamdallasjones@gmail.com">williamdallasjones@gmail.com</a>
-    <a href="https://www.linkedin.com/in/dallas-jones-337b2633">LinkedIn</a>
+    <a href="https://www.linkedin.com/in/dallas-jones-337b2633" target="_blank" rel="noopener">LinkedIn</a>
   </div>
 </div>
 
@@ -92,7 +92,7 @@ main>section:focus{outline:0}
     </figure>
     <div class="reach">
       <a href="mailto:williamdallasjones@gmail.com">williamdallasjones@gmail.com</a>
-      <a href="https://www.linkedin.com/in/dallas-jones-337b2633">LinkedIn</a>
+      <a href="https://www.linkedin.com/in/dallas-jones-337b2633" target="_blank" rel="noopener">LinkedIn</a>
     </div>
   </div>
 </section>
@@ -174,17 +174,17 @@ summary:hover .pm::before,summary:hover .pm::after{background:var(--ink)}
     <h2>Music</h2>
     <ul>
       <li>VIKING! – Ghosts (2007)</li>
-      <li>Prangin’ Mantis – <a href="https://open.spotify.com/album/0IgjbpK8ZJWvGx8vVvaONs">Prangin’ Mantis</a> (2023)</li>
+      <li>Prangin’ Mantis – <a href="https://open.spotify.com/album/0IgjbpK8ZJWvGx8vVvaONs" target="_blank" rel="noopener">Prangin’ Mantis</a> (2023)</li>
     </ul>
     <h2>Writing</h2>
     <ul>
-      <li><a href="https://theliteraryunderground.org/pindeldyboz/djgirls.html">Girls, Girls, Girls</a> – Pindeldyboz Press (2010)</li>
-      <li><a href="/project/garden/">Garden of Forking Paths</a> (2015)</li>
+      <li><a href="https://theliteraryunderground.org/pindeldyboz/djgirls.html" target="_blank" rel="noopener">Girls, Girls, Girls</a> – Pindeldyboz Press (2010)</li>
+      <li><a href="/project/garden/" target="_blank" rel="noopener">Garden of Forking Paths</a> (2015)</li>
       <li>Shorts (2019)</li>
     </ul>
     <h2>Photography</h2>
     <ul>
-      <li><a href="/project/disposable-camera/">Disposable Camera</a> (2025)</li>
+      <li><a href="/project/disposable-camera/" target="_blank" rel="noopener">Disposable Camera</a> (2025)</li>
     </ul>
   </div>
 </section>
@@ -229,7 +229,7 @@ const JOBS=[
 ];
 const $=i=>document.getElementById(i);
 const li=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
-$('jobs').innerHTML=JOBS.map(j=>`<details class="job" id="job-${j.id}"><summary><h2>${j.co}</h2><span>${j.title}</span><span class="when">${j.when}</span><i class="pm"></i></summary><div class="in"><p class="site">${j.roles.length>1?'':`<span>${j.roles[0][1]}</span>`}<a href="https://www.${j.url}">${j.url}</a></p>${j.roles.map(r=>`<div class="role">${j.roles.length>1?`<div><h3>${r[0]}, ${r[1]}</h3><span class="when">${r[2]}</span></div>`:''}${li(r[3])}</div>`).join('')}${j.p.map(p=>`<details class="proj"><summary><h4>${p.t}</h4><span class="res">${p.n}</span><span class="tag">${(p.k||[]).join(', ')}</span><i class="pm"></i></summary>${li(p.b)}</details>`).join('')}</div></details>`).join('');
+$('jobs').innerHTML=JOBS.map(j=>`<details class="job" id="job-${j.id}"><summary><h2>${j.co}</h2><span>${j.title}</span><span class="when">${j.when}</span><i class="pm"></i></summary><div class="in"><p class="site">${j.roles.length>1?'':`<span>${j.roles[0][1]}</span>`}<a href="https://www.${j.url}" target="_blank" rel="noopener">${j.url}</a></p>${j.roles.map(r=>`<div class="role">${j.roles.length>1?`<div><h3>${r[0]}, ${r[1]}</h3><span class="when">${r[2]}</span></div>`:''}${li(r[3])}</div>`).join('')}${j.p.map(p=>`<details class="proj"><summary><h4>${p.t}</h4><span class="res">${p.n}</span><span class="tag">${(p.k||[]).join(', ')}</span><i class="pm"></i></summary>${li(p.b)}</details>`).join('')}</div></details>`).join('');
 
 /* pages: / is About me (home), then #work-experience and #creative-projects.
    #work-experience/wise opens one company. */
