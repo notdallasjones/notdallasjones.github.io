@@ -109,8 +109,13 @@ summary::-webkit-details-marker{display:none}
 .row{display:grid;gap:0 24px}
 .job>summary,.row{padding:15px 0}
 .job>summary>span:not(.when),.row>span:not(.when){font-size:var(--lg);line-height:1.35}
+/* company and college logos: square tiles, files in /logos */
+.co{display:flex;align-items:center;gap:14px}
+.logo{flex:none;width:44px;height:44px;border-radius:4px;box-shadow:0 0 0 1px var(--hair)}
 .role h3{font-weight:600}
 .edu{text-align:right}
+.school{padding:0 0 26px;align-items:center}
+.school h3{font-size:var(--lg);line-height:1.35;grid-column:1/3}
 .more{margin-top:48px;border-top:1px solid var(--ink)}
 .when,.res{color:var(--soft)}
 .job>summary .when{text-align:right}
@@ -139,6 +144,10 @@ summary:hover .pm::before,summary:hover .pm::after{background:var(--ink)}
  .row,summary{grid-template-columns:minmax(0,1fr) 12px}
  .row>*,summary>*,.skills dt,.skills dd{grid-column:1}.job>summary .when,.tag,.edu{text-align:left}
  summary .pm{grid-row:1;grid-column:2!important}
+ .haslogo{position:relative;padding-left:60px!important}
+ .haslogo .co{display:block}
+ .haslogo .logo{position:absolute;left:1px;top:19px}
+ .school .logo{top:4px}.school h3{grid-column:1}
  .quote{margin-bottom:36px}.skills{grid-template-columns:minmax(0,1fr);gap:0}.skills dd{margin-bottom:12px}
 }
 </style>
@@ -156,7 +165,9 @@ summary:hover .pm::before,summary:hover .pm::after{background:var(--ink)}
           <dt>Marketing</dt><dd>Klaviyo email and CRM, Meta Ads, Amazon Ads, TikTok Shop ads, Google Ads</dd>
         </dl>
       </div>
-      <div class="job row"><h2>Education</h2><span>Lewis &amp; Clark College</span><span class="when edu">BA</span></div>
+      <div class="job"><div class="row"><h2>Education</h2></div>
+        <div class="row haslogo school"><h3 class="co"><img class="logo" src="/logos/lewis-clark.png" width="44" height="44" alt="">Lewis &amp; Clark College</h3><span class="when edu">BA</span></div>
+      </div>
     </div>
   </div>
 </section>
@@ -199,7 +210,7 @@ summary:hover .pm::before,summary:hover .pm::after{background:var(--ink)}
    k tags: G is Growth, E is Operational Efficiency */
 const G='Growth',E='Operational Efficiency';
 const JOBS=[
-{id:'bleach',url:'bleachlondon.com',co:'Bleach London',title:'Head of Digital Products',when:'Sep 2020 – Present',len:'6 years',
+{id:'bleach',logo:'bleach.png',url:'bleachlondon.com',co:'Bleach London',title:'Head of Digital Products',when:'Sep 2020 – Present',len:'6 years',
  roles:[
  ['Head of Digital Products','London and New York','Sep 2020 – Present',['Own the quarterly digital product roadmap and present performance and growth to the board.','Lead e-commerce growth across web, marketplaces and paid channels in the UK and US, growing DTC revenue 65% year on year.','Manage a team of four plus contractors across web design, development, analytics and CRM, using AI agents to work at the pace of a much larger team.','Led engineers, UX designers and e-commerce coordinators, set team KPIs and drove the feature roadmap.']]],
  p:[
@@ -211,20 +222,20 @@ const JOBS=[
  {t:'AI troubleshooting agent',k:[E],n:'Faster fixes, less developer time',b:['Built an agent, with safeguards, that connects our store, payments, fulfillment, ERP, Jira and codebase.','Customer support reports a problem, and the agent diagnoses it and usually finds a workaround.','When the cause is in the code, it writes a fix and sends it to a developer to review.']},
  {t:'AI sales dashboard',k:[E],n:'20 weekly reports in one view',b:['Built a pipeline that cleans and joins weekly sales data from 20 channels across 8 countries.','Gave management a view of sales by channel, country and product.','Set up a second agent that audits the numbers, then turned the errors it caught into permanent rules.']},
  {t:'Technology costs',k:[E],n:'Cut 50% in one year',b:['Hold the budget for technology and tools.','Simplified cloud computing and consolidated software licenses.']}]},
-{id:'wise',url:'wise.com',co:'Wise',title:'Product Manager',when:'Mar 2016 – Aug 2020',len:'4 years',
+{id:'wise',logo:'wise.svg',url:'wise.com',co:'Wise',title:'Product Manager',when:'Mar 2016 – Aug 2020',len:'4 years',
  roles:[['Product Manager','London','Mar 2016 – Aug 2020',['Led the support product team as it grew from 3 to 30 people across product, engineering and partner teams.','Managed up to six direct reports, including two managers, and worked with embedded engineers, design, copy, research and analytics.','Worked with department leaders on operations strategy as customer support grew from 400 to 1,000 agents.']]],
  p:[
  {t:'Pricing and fee comparison',k:[G,E],n:'Pricing contacts down 12%',b:['Set out to show customers that Wise was the cheapest option, when banks hide their fees in the exchange rate.','Tested several fee breakdowns with customers and learned that explaining our own fees wasn’t enough. They needed to see what their bank was making.','Turned an internal tool that collected bank rates into a public comparison, next to a detailed fee breakdown.','Fewer customers dropped off over price, the top reason for contacting support before a transfer fell 12%, and the page became a major source of search traffic. <a href="https://wise.com/us/pricing/" target="_blank" rel="noopener">See the pricing page</a>']},
  {t:'Self-service support',k:[E],n:'Cost per contact down 50%',b:['Improved self-service tools so customers could solve more problems themselves, halving cost per contact in the first year.','Added contextual FAQs and automated replies, cutting the contact rate for new users 20% over three quarters.']},
  {t:'Faster replies',k:[E],n:'First reply from 18 hours to under 3',b:['Added chat for customers with an active transfer.','Improved self-help so fewer people needed to wait for an answer.']},
  {t:'Customer feedback loop',k:[E],n:'Product improvements across teams',b:['Built a feedback loop that put numbers on customer problems.','Used it to drive product improvements across other teams.']}]},
-{id:'handy',url:'handy.com',co:'Handy',title:'Product Manager',when:'Dec 2014 – Jan 2016',len:'1 year',
+{id:'handy',logo:'handy.png',url:'handy.com',co:'Handy',title:'Product Manager',when:'Dec 2014 – Jan 2016',len:'1 year',
  roles:[['Product Manager','New York','Dec 2014 – Jan 2016',['Led the customer web product team from roadmap through design and engineering.','Owned metrics for all customer-facing desktop features.']]],
  p:[
  {t:'Service provider ratings',k:[E],n:'Rating quality up 23%',b:['Designed and launched a system for customers to review service providers, improving rating quality within 60 days.','Worked out what to ask customers and how to show the feedback to providers.']},
  {t:'Subscription cancellation flow',k:[G,E],n:'Higher retention, less manual work',b:['Built and launched the cancellation flow.','Reduced manual operations and sales outreach.']},
  {t:'Referrals and A/B testing',k:[G],n:'A framework for growth experiments',b:['Built a framework for running A/B experiments.','Improved the referral program and monitored conversion through the booking funnel.']}]},
-{id:'airbnb',url:'airbnb.com',co:'Airbnb',title:'Product Specialist',when:'Jul 2011 – Nov 2014',len:'3 years',
+{id:'airbnb',logo:'airbnb.svg',url:'airbnb.com',co:'Airbnb',title:'Product Specialist',when:'Jul 2011 – Nov 2014',len:'3 years',
  roles:[['Product Specialist','San Francisco','Jul 2011 – Nov 2014',['Early employee who held several roles as the company grew from 70 to 3,000 people.']]],
  p:[
  {t:'Voice of the customer',k:[E],n:'Customer evidence inside the product team',b:['Embedded in a product development team, bringing it support data, user interviews and user testing.','Helped prioritize the roadmap and worked directly with developers on solutions.']},
@@ -232,7 +243,7 @@ const JOBS=[
 ];
 const $=i=>document.getElementById(i);
 const li=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
-$('jobs').innerHTML=JOBS.map(j=>`<details class="job" id="job-${j.id}"><summary><h2>${j.co}</h2><span>${j.title}</span><span class="when">${j.when}</span><i class="pm"></i></summary><div class="in"><p class="site">${j.roles.length>1?'':`<span>${j.roles[0][1]}</span>`}<a href="https://www.${j.url}" target="_blank" rel="noopener">${j.url}</a></p>${j.roles.map(r=>`<div class="role">${j.roles.length>1?`<div><h3>${r[0]}, ${r[1]}</h3><span class="when">${r[2]}</span></div>`:''}${li(r[3])}</div>`).join('')}${j.p.map(p=>`<details class="proj"><summary><h4>${p.t}</h4><span class="res">${p.n}</span><span class="tag">${(p.k||[]).join(', ')}</span><i class="pm"></i></summary>${li(p.b)}</details>`).join('')}</div></details>`).join('');
+$('jobs').innerHTML=JOBS.map(j=>`<details class="job" id="job-${j.id}"><summary class="haslogo"><h2 class="co"><img class="logo" src="/logos/${j.logo}" width="44" height="44" alt="">${j.co}</h2><span>${j.title}</span><span class="when">${j.when}</span><i class="pm"></i></summary><div class="in"><p class="site">${j.roles.length>1?'':`<span>${j.roles[0][1]}</span>`}<a href="https://www.${j.url}" target="_blank" rel="noopener">${j.url}</a></p>${j.roles.map(r=>`<div class="role">${j.roles.length>1?`<div><h3>${r[0]}, ${r[1]}</h3><span class="when">${r[2]}</span></div>`:''}${li(r[3])}</div>`).join('')}${j.p.map(p=>`<details class="proj"><summary><h4>${p.t}</h4><span class="res">${p.n}</span><span class="tag">${(p.k||[]).join(', ')}</span><i class="pm"></i></summary>${li(p.b)}</details>`).join('')}</div></details>`).join('');
 
 /* pages: / is About me (home), then #work-experience and #creative-projects.
    #work-experience/wise opens one company. */

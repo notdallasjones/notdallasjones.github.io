@@ -7,6 +7,7 @@ Everything at notdallasjones.github.io lives in this repo.
 | `/` (About me) | `index.html`, photo in `dallas.jpg` |
 | `/#work-experience`, `/#creative-projects` | also `index.html` |
 | `/#work-experience/wise` | opens one company: `bleach`, `wise`, `handy` or `airbnb` |
+| `/logos/` | square company and college logos shown on Work Experience |
 | `/home` | `home/index.html`, sends visitors to `/` |
 | `/project/garden/` | `project/garden/index.html`, The Garden of Forking Paths |
 | `/project/garden/#foxes` | one story, same file |
